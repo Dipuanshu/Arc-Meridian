@@ -448,7 +448,7 @@ h1, h2, h3, h4 {
   .hero__badge { left: 0.8rem; }
 }
 
-/* On phones, shrink the 150+ badge into a small pill tucked in the corner */
+/* On phones, shrink the hero pills into small tags tucked in the corners */
 @media (max-width: 560px) {
   .hero__badge {
     left: 0.6rem;
@@ -464,6 +464,15 @@ h1, h2, h3, h4 {
   }
   .hero__badge strong { display: inline; font-size: 0.95rem; }
   .hero__badge span { font-size: 0.56rem; letter-spacing: 0.08em; }
+
+  .hero__knot {
+    top: 0.6rem; right: 0.6rem;
+    padding: 0.32rem 0.6rem;
+    gap: 0.3rem;
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+  }
+  .hero__knot svg { width: 0.78rem; }
 }
 
 /* STATS BAR */
