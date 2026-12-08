@@ -448,6 +448,24 @@ h1, h2, h3, h4 {
   .hero__badge { left: 0.8rem; }
 }
 
+/* On phones, shrink the 150+ badge into a small pill tucked in the corner */
+@media (max-width: 560px) {
+  .hero__badge {
+    left: 0.6rem;
+    bottom: 0.6rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 100px;
+    max-width: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 18px -10px rgba(11, 42, 67, 0.45);
+  }
+  .hero__badge strong { display: inline; font-size: 0.95rem; }
+  .hero__badge span { font-size: 0.56rem; letter-spacing: 0.08em; }
+}
+
 /* STATS BAR */
 .stats {
   border-top: 1px solid var(--line);
