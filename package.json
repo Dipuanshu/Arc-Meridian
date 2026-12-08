@@ -1,0 +1,16 @@
+{
+  "name": "arc-meridian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arc Meridian — export catalogue website (handicrafts, handloom, food-grade packaging)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
