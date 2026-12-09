@@ -35,12 +35,14 @@ export const contact = {
 // ----------------------------------------------------------------------------
 //  NAVIGATION (single-page anchors)
 // ----------------------------------------------------------------------------
+// Home-relative anchors (the "/" prefix) so the header & footer links also
+// work from the standalone product pages, not only on the home page.
 export const nav = [
-  { label: "Products", href: "#products" },
-  { label: "Custom", href: "#custom" },
-  { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Products", href: "/#products" },
+  { label: "Custom", href: "/#custom" },
+  { label: "About", href: "/#about" },
+  { label: "Process", href: "/#process" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 // ----------------------------------------------------------------------------
@@ -79,6 +81,18 @@ export const products = [
     desc:
       "Hand-carved wooden decor, figurines, trays and boxes, with cotton & jute handloom homeware — rugs, cushion covers, poufs and baskets.",
     tags: ["Wooden decor", "Rugs & textiles", "Baskets"],
+    // --- Detail page content (edit freely; add your own product photos below) ---
+    detail: {
+      about: [
+        "India's handicraft and handloom traditions carry centuries of skill, passed down through generations of artisans. Our range brings together hand-carved wooden decor — figurines, trays, boxes and candle stands — alongside cotton and jute handloom homeware such as rugs, cushion covers, poufs and woven baskets. Each piece is finished by hand, so no two are ever exactly alike.",
+        "We work directly with workshops and family artisans and inspect every batch in-house, so a large order still matches the sample you approved. Custom sizes, carving depth, colourways and distressed finishes are available across the range — making it well suited to retail, interiors, hospitality and gifting markets worldwide.",
+      ],
+      gallery: [
+        { src: "/images/carved-box.jpg", alt: "Hand-carved wooden keepsake box" },
+        { src: "/images/textiles.jpg", alt: "Stack of cotton and jute handloom rugs" },
+        { src: "/images/baskets.jpg", alt: "Handwoven cane and jute baskets" },
+      ],
+    },
   },
   {
     id: "incense",
@@ -88,6 +102,16 @@ export const products = [
     desc:
       "Agarbatti and allied incense in classic and signature fragrances — supplied in bulk and private-label, packed for export.",
     tags: ["Agarbatti", "Dhoop", "Private label"],
+    detail: {
+      about: [
+        "Incense products — including agarbatti, dhoop sticks, cones and other aromatic forms — are an integral part of India's rich tradition and cultural heritage. Crafted from carefully selected natural ingredients, aromatic herbs, essential oils, resins and fragrances, they create a soothing, pleasant atmosphere and are widely used for prayer, meditation, relaxation and everyday home fragrance.",
+        "Our incense range combines traditional Indian craftsmanship with consistent quality and appealing fragrances for both domestic and international markets. We focus on a smooth, long-lasting aroma and reliable burning performance, and offer a wide choice of fragrances, formats and packaging — supplied in bulk and private-label for religious, wellness, hospitality, retail and gifting use.",
+      ],
+      gallery: [
+        { src: "/images/incense.jpg", alt: "Incense sticks (agarbatti) with fragrant smoke" },
+        { src: "/images/candles.jpg", alt: "Aromatic candles and ambience pieces" },
+      ],
+    },
   },
   {
     id: "packaging",
@@ -97,6 +121,16 @@ export const products = [
     desc:
       "Food-grade paper bowls, cups, boxes, trays and tubs with lids, plus a PET range — printed with your own brand.",
     tags: ["Food-grade", "Custom printed", "PET range"],
+    detail: {
+      about: [
+        "Our packaging range covers food-grade paper bowls, cups, boxes, trays and tubs with lids, along with a complementary PET range. Made from safe, food-contact-approved materials, these products are built for takeaway, foodservice, retail and catering — where hygiene and presentation both matter.",
+        "Everything can be printed with your own brand — logo, artwork and pantones — so your identity travels all the way to the shelf. Share your artwork, approve a sample, then we scale to production with consistent quality control, export-grade packing and clear documentation for your market.",
+      ],
+      gallery: [
+        { src: "/images/packaging-hero.jpg", alt: "Custom-printed food-grade paper bowls with lids" },
+        { src: "/images/packaging-spread.jpg", alt: "Range of printed paper bowls, cups and boxes" },
+      ],
+    },
   },
   {
     id: "frozen-fruits",
@@ -106,6 +140,15 @@ export const products = [
     desc:
       "IQF frozen fruits and berries, frozen at peak ripeness and packed to your specification for overseas distribution.",
     tags: ["IQF frozen", "Bulk packs"],
+    detail: {
+      about: [
+        "Our IQF (individually quick frozen) fruits and berries are frozen at peak ripeness to lock in colour, flavour and nutrition. Freezing each piece individually keeps them free-flowing and easy to portion, making them ideal for smoothies, bakery, desserts, foodservice and retail.",
+        "We source from trusted growers and pack to your specification — pack sizes, fruit mixes and labelling — for reliable overseas distribution. With cold-chain handling and export documentation managed end to end, you receive a consistent, ready-to-use product batch after batch.",
+      ],
+      gallery: [
+        { src: "/images/frozen-fruits.jpg", alt: "Frozen mixed berries and fruit" },
+      ],
+    },
   },
   {
     id: "ready-to-eat",
@@ -115,6 +158,15 @@ export const products = [
     desc:
       "Heat-and-serve and ready-to-cook Indian meals and bases — shelf-stable or frozen, in retail or bulk formats.",
     tags: ["Heat & serve", "Retail & bulk"],
+    detail: {
+      about: [
+        "Our ready-to-eat and ready-to-cook range brings authentic Indian meals and bases to international kitchens and shelves. From heat-and-serve curries and rice dishes to cooking bases and gravies, each recipe is prepared for convenience without compromising on taste.",
+        "Products are available shelf-stable or frozen, in retail or bulk formats, and can be tailored with private-label branding and portion sizes to suit your market. Consistent recipes, careful quality control and export-ready packaging make them easy to stock and sell.",
+      ],
+      gallery: [
+        { src: "/images/ready-meals.jpg", alt: "Ready-to-eat and ready-to-cook meals in containers" },
+      ],
+    },
   },
   {
     id: "other-products",
@@ -124,6 +176,16 @@ export const products = [
     desc:
       "Jaggery and natural sweeteners, spices and allied food products — sourced and packed for international buyers.",
     tags: ["Jaggery", "Spices", "Allied foods"],
+    detail: {
+      about: [
+        "Beyond our core categories, we source and supply jaggery and natural sweeteners, spices and allied food products for international buyers. These everyday essentials are selected for quality and consistency, drawing on India's strengths as a producer of natural foods.",
+        "Each line is packed to your requirements — bulk or retail, plain or private-label — with food-grade handling and export documentation included. If you're looking for a specific Indian food product, talk to us: we regularly add items to match buyer demand.",
+      ],
+      gallery: [
+        { src: "/images/other-products.jpg", alt: "Jaggery and natural sweeteners in a wooden bowl" },
+        { src: "/images/spices.jpg", alt: "Export-grade Indian spice range" },
+      ],
+    },
   },
 ];
 

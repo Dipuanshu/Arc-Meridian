@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { products } from "@/data/site";
 import { ArrowRight } from "./icons";
 
@@ -18,8 +19,8 @@ export default function Products() {
 
         <div className="products__grid">
           {products.map((p, i) => (
-            <article className="product" key={p.id} data-reveal data-reveal-delay={(i % 3) * 90}>
-              <div className="product__frame">
+            <article className="product" id={p.id} key={p.id} data-reveal data-reveal-delay={(i % 3) * 90}>
+              <Link href={`/products/${p.id}`} className="product__frame" aria-label={p.name}>
                 <Image
                   src={p.image}
                   alt={p.imageAlt}
@@ -27,18 +28,23 @@ export default function Products() {
                   height={600}
                   sizes="(max-width: 700px) 92vw, (max-width: 1024px) 46vw, 30vw"
                 />
-              </div>
+              </Link>
               <div className="product__body">
-                <h3 className="product__name">{p.name}</h3>
+                <h3 className="product__name">
+                  <Link href={`/products/${p.id}`}>{p.name}</Link>
+                </h3>
                 <p className="product__desc">{p.desc}</p>
                 <ul className="product__tags">
                   {p.tags.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
-                <a href="#contact" className="product__cta link-arrow">
-                  Enquire <ArrowRight />
-                </a>
+                <div className="product__ctas">
+                  <Link href={`/products/${p.id}`} className="product__cta link-arrow">
+                    View details <ArrowRight />
+                  </Link>
+                  <a href="#contact" className="product__enquire">Enquire</a>
+                </div>
               </div>
             </article>
           ))}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { nav, contact, company, products } from "@/data/site";
 import { WhatsApp, Globe } from "./icons";
 
@@ -7,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__top">
         <div className="footer__brand">
-          <a href="#top" className="footer__wordmark" aria-label="Arc Meridian">
+          <a href="/#top" className="footer__wordmark" aria-label="Arc Meridian">
             <span className="footer__mark" aria-hidden="true" />
             ARC MERIDIAN
           </a>
@@ -40,7 +41,7 @@ export default function Footer() {
           <h4>Products</h4>
           <ul>
             {products.map((p) => (
-              <li key={p.id}><a href="#products">{p.name}</a></li>
+              <li key={p.id}><Link href={`/products/${p.id}`}>{p.name}</Link></li>
             ))}
           </ul>
         </nav>

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { nav, contact, company } from "@/data/site";
+import Link from "next/link";
+import { nav, contact, company, products } from "@/data/site";
 import { WhatsApp, ArrowRight } from "./icons";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -50,7 +51,7 @@ export default function Header() {
 
       <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container nav__inner">
-          <a href="#top" className="nav__brand" aria-label="Arc Meridian home">
+          <a href="/#top" className="nav__brand" aria-label="Arc Meridian home">
             <Image
               src="/images/logo.png"
               alt="Arc Meridian"
@@ -62,9 +63,48 @@ export default function Header() {
           </a>
 
           <nav className="nav__links" aria-label="Primary">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href}>{item.label}</a>
-            ))}
+            {nav.map((item) =>
+              item.href === "/#products" ? (
+                <div className="nav__item" key={item.href}>
+                  <a href={item.href}>
+                    {item.label}
+                    <svg className="nav__chev" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+
+                  <div className="mega" role="menu">
+                    <div className="container mega__inner">
+                      <div className="mega__intro">
+                        <span className="eyebrow">Our products</span>
+                        <p className="mega__blurb">
+                          Made to order across every category — with custom
+                          sizes, printing and private-label available worldwide.
+                        </p>
+                        <a href="/#products" className="link-arrow">
+                          View all products <ArrowRight />
+                        </a>
+                      </div>
+                      <div className="mega__grid">
+                        {products.map((p) => (
+                          <Link className="mega__card" href={`/products/${p.id}`} key={p.id} role="menuitem">
+                            <span className="mega__thumb">
+                              <Image src={p.image} alt="" fill sizes="72px" />
+                            </span>
+                            <span className="mega__info">
+                              <span className="mega__name">{p.name}</span>
+                              <span className="mega__sub">{p.tags.slice(0, 2).join(" · ")}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <a key={item.href} href={item.href}>{item.label}</a>
+              )
+            )}
           </nav>
 
           <div className="nav__actions">
